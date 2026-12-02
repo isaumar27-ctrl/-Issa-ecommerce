@@ -1,0 +1,328 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* General Body Styling */
+body {
+    font-family: Arial, sans-serif;
+    color: #1F2937;
+    padding: 10px;
+    margin: 0 auto;
+    background-color: #F3F6FA;
+}
+
+/* Headings */
+h1 {
+    font-size: 30px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #163B65;
+}
+
+h2 {
+    color: blue;
+}
+
+/* Header */
+.header {
+    background-color: lightblue;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Header Title */
+.header h1 {
+    margin: 0;
+}
+
+/* Header Icons */
+.header .icons {
+    color: #163B65;
+    font-size: 24px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    cursor: pointer;
+}
+
+/* Navigation */
+.header nav {
+    display: flex;
+    gap: 20px;
+    padding: 10px;
+    margin-top: 0;
+    background-color: #f2f2f2;
+}
+
+.header nav a {
+    text-decoration: none;
+    color: #163B65;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0 10px;
+    padding: 8px 12px;
+    display: inline-block;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.header nav a:hover {
+    background-color: #163B65;
+    color: white;
+}
+
+/* Main Content */
+.content {
+    background-color: #f9f9f9;
+    padding: 20px;
+    margin: 10px;
+    width: 80%;
+    max-width: 1000px;
+    min-height: 500px;
+    box-sizing: border-box;
+    flex-grow: 1;
+}
+
+/* Home Section */
+#home {
+    background-color: white;
+    padding: 20px;
+}
+
+#home h2 {
+    color: #333;
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#home p {
+    font-size: 16px;
+    color: #555;
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+/* Products Section */
+#all-products h2 {
+    color: #333;
+    font-size: 26px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Individual Product */
+.product {
+    background-color: white;
+    padding: 20px;
+    margin: 15px;
+    border: 1px solid #ddd;
+}
+
+.product img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+}
+
+.product h3 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.product p {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.product .price {
+    font-size: 18px;
+    font-weight: bold;
+    color: green;
+}
+
+.product .stock {
+    font-size: 14px;
+    color: #666;
+}
+
+/* Product Buttons */
+.product-btn {
+    display: inline-block;
+    background-color: blue;
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    margin-right: 10px;
+}
+
+.product-btn:hover {
+    background-color: darkblue;
+}
+
+/* Sidebar */
+.sidebar {
+    background-color: #163B65;
+    color: white;
+    padding: 20px;
+    width: 250px;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.sidebar nav a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 10px;
+}
+
+.sidebar nav a:hover {
+    background-color: #31577F;
+    color: white;
+}
+
+/* Page Layout */
+.page-layout {
+    display: flex;
+    gap: 20px;
+}
+
+/* Footer */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+footer p {
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Tablet and Mobile Devices */
+@media (max-width: 768px) {
+
+    /* Header */
+    .header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .header nav {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    /* Page Layout */
+    .page-layout {
+        flex-direction: column;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Main Content */
+    .content {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+    }
+
+    /* Product Images */
+    .product img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Product Buttons */
+    .product-btn {
+        margin-bottom: 10px;
+    }
+
+    /* Footer */
+    footer {
+        text-align: center;
+    }
+}
+
+/* Small Mobile Phones */
+@media (max-width: 480px) {
+
+    /* Header */
+    .header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .header nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* Main Content */
+    .content {
+        padding: 10px;
+    }
+
+    /* Welcome Section */
+    #home h2 {
+        font-size: 22px;
+    }
+
+    /* Products Heading */
+    #all-products h2 {
+        font-size: 22px;
+    }
+
+    /* Product Containers */
+    .product {
+        padding: 10px;
+        margin: 10px 0;
+    }
+
+    /* Product Names */
+    .product h3 {
+        font-size: 18px;
+    }
+
+    /* Product Buttons */
+    .product-btn {
+        display: block;
+        text-align: center;
+        margin: 10px 0;
+    }
+    
+}
+/* Login page */
+.login-container {
+    max-width: 400px;
+    margin: 30px auto;
+}
