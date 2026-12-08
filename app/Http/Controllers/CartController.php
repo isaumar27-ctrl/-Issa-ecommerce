@@ -16,7 +16,7 @@ class CartController extends Controller
   public function add($id)
   {
      $product = Product::findOrFail($id);
-
+//retrieve the customer's existing cart.Because you don't want to replace everything in the cart whenever another product is added.
     $cart = session()->get('cart', []);
 //Check whether the product is already in the cart
        if (isset($cart[$id])) {
