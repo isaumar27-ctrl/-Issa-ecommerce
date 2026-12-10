@@ -23,8 +23,8 @@ class OrderController extends Controller
     public function store(Request $request)
     {
      $request->validate([
-        'delivery_address' => 'required',
-        'phone' => 'required',
+        'delivery_address' => 'required|string|max:255',
+        'phone' => 'required|string|max:20',
     ]);
      //We are retrieving the customer's cart from the session.
         $cart = session()->get('cart', []);
@@ -75,7 +75,7 @@ return redirect()->route('orders.show', $order->id)
     public function show($id)
     {
          //This loads the actual product information alongside each order item.
-      $order= Order::with('OrderItems.product') ->findOrFail($id);
+      $order = Order::with('orderItems.product')->findOrFail($id);
 
       return view('orders.show', compact('order'));
     }
@@ -93,8 +93,7 @@ return redirect()->route('orders.show', $order->id)
          $order = Order::findOrFail($id);
 
          $order->update(['status' => $request->status,
-         
-    ]);
+          ]);
 
     return redirect()->back()->with('success', 'Order status updated successfully!');
     }

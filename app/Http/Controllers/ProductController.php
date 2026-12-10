@@ -39,7 +39,7 @@ class ProductController extends Controller
      $validated= $request->validate([
         'name'=> 'required|string|max:255',
         'description'=> 'required|string|max:5000',
-        'price'=> 'required|integer',
+        'price'=> 'required|numeric',
         'stock'=> 'required|integer',
         'status'=> 'required|in:draft,published',
         'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
@@ -47,7 +47,7 @@ class ProductController extends Controller
           if($request->hasFile('image')){
            $validated['image'] = $request->file('image') ->store('products','public');
           }
-
+//$request->user() retrieves the currently authenticated user and create($validated) creates the product and automatically assigns the correct user_id.
        $request->user()->products()->create($validated);
 
      return redirect()->route('products.create')->with('success', 'Product created successfully!');
@@ -85,7 +85,7 @@ class ProductController extends Controller
         'price'=> 'required|numeric',
         'stock'=> 'required|integer',
         'status'=> 'required|in:draft,published',
-        'image'=> 'nullable|image|mimes: jpeg,png,jpg,gif,webp|max:2048',
+        'image'=> 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
      ]);
         $product= Product::findOrFail($id);
 

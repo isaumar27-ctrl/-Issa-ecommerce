@@ -1,2 +1,8 @@
 *
+!private/
+!private/**
+!public/
+!public/**
+!products/
+!products/**
 !.gitignore
